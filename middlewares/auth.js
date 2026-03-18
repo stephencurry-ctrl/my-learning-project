@@ -1,0 +1,61 @@
+const jwt=require('jsonwebtoken');//jwt:header
+//  payload
+//  signature
+const secret='your-secret-key';
+async function auth(req,res,next)
+{
+    const header=req.headers.authorization;
+    if(!header||header.startsWith('Bearer'))
+    {
+        return res.json({
+            code:401,
+            data:null,
+            messgae:'请提供token',
+        });
+    }
+    const token=header.split(' ')[1];
+    try{
+        const payload=jwt.verify(token,secret);
+        req.user=payload;
+        next();
+
+    }
+    catch(err)
+    {
+        return res.status(401).json({
+            code:401,
+            data:null,
+            message:'无效的token',
+        });
+    }
+}
+/*async function auth(req,res,next)
+{
+    const header=req.headers.authorization;
+    if(!header||!header.startsWith('Bearer'))
+    {
+        return res.status(401).json({
+            code:401,
+            data:null,
+            message:'请提供token',
+        });
+    }
+    const token=header.split(' ')[1];
+    try{
+        const payload=jwt.verify(token,secret);
+        req.user=payload;
+        next();
+    }
+    catch(err)
+    {
+        return res.status(401).json({
+            code:401,
+            data:null,
+            message:'无效的token',
+        });
+    }
+}*/
+module.exports={auth};
+/*app.get('/api/user/:id',(req,res)=>{
+    const id=Number(req.params.id);
+    const user=users.find(item=>item.id==id);*/
