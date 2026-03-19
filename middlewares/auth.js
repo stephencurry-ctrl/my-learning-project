@@ -5,20 +5,28 @@ const secret='your-secret-key';
 async function auth(req,res,next)
 {
     const header=req.headers.authorization;
-    if(!header||header.startsWith('Bearer'))
+    if(!header)
     {
-        return res.json({
+        return res.status(401).json({
             code:401,
             data:null,
-            messgae:'请提供token',
+            message:'请提供token',
         });
     }
+    if(!header.startsWith('Bearer'))
+    {
+        return res.status(401).json({
+            code:401,
+            data:null,
+            message:'请提供正确的token',
+        })
+    }
+
     const token=header.split(' ')[1];
     try{
         const payload=jwt.verify(token,secret);
         req.user=payload;
         next();
-
     }
     catch(err)
     {
