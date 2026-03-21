@@ -2,11 +2,11 @@
   {
     "id": 1,
     "username": "test123",
-    "password": "123456"
+    "password": "$2b$10$RkurY21/31mqNzkQ/FNXUukrx088qBuf5LT82vCbp2hju5Aiplj/S"
   },
   {
     "id": 2,
     "username": "xiaowang",
-    "password": "345678"
+    "password": "$2b$10$jLY6pmRpXkFn4g41EXsDqeMl20E2A/Iiyf8RB7x.VnC9sc.AfPKjm"
   }
 ]
