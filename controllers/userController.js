@@ -1,4 +1,6 @@
 const { success, fail } = require('../05-respond');
+const {encryptPassword,comparePassword}=require('../utils/password');
+const {validateUserParams}=require('../middlewares/validateUser');
 const jwt=require('jsonwebtoken');
 const secret='your-secret-key';
 const userService = require('../services/userService');
@@ -39,10 +41,8 @@ async function updateUser(req, res, next) {
   try {
     const id = Number(req.params.id);
     const { username, password } = req.body;
-
     if (!username && !password) return fail(res, '请传入需要修改的字段', 400);
     if (password && password.length < 6) return fail(res, '密码长度不能小于6', 400);
-
     const user = userService.updateUserById(id, { username, password });//用service层的函数进行跟更新，返fai
     if (!user) return fail(res, '未找到该用户，修改失败', 404);
     return success(res, user, '修改成功');
@@ -67,11 +67,12 @@ async function login(req, res, next) {
   try {
     const { username, password } = req.body;
     if (!username || !password) return fail(res, '用户名或者密码不能为空', 400);
-
+    
     const user = userService.login(username, password);
     if (!user) return fail(res, '用户名或密码错误', 401);
    //const token=jwt.sign({id:user.id,username:user.username},secret,{expiresIn:'1h'});
    const token=jwt.sign({id:user.id,username:user.username},secret,{expiresIn:'1h'});
+  
    //生成token，payload里可以放一些用户信息，secret是加密的密钥，expiresIn是过期时间
     return success(res, { token }, '登录成功');
   } catch (err) {
@@ -104,6 +105,26 @@ catch(err)
     next(err);
 }
 }
+async function register(req,res,next)
+{
+  try{
+    const {username,password}=req.body; 
+
+    if(!username||!password)return fail(res,'用户名或者密码不能为空',400);
+    if(password.length<6)return fail(res,'密码长度不能小于6',400);
+    const existingUser=userService.getUserByUsername(username);
+    if(existingUser)return fail(res,'用户名已经存在',400); 
+
+    const hashPassword= encryptPassword(password);
+
+    const newUser=userService.registerUser(username,hashPassword);
+    return success(res,{id:newUser.id,username:newUser.username},'注册成功');
+  }
+  catch(err){
+    next(err);
+  }
+}
+
 module.exports = {
   getUsers,
   getUser,
@@ -111,4 +132,5 @@ module.exports = {
   deleteUser,
   login,
   profile,
+  register
 };
