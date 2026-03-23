@@ -1,7 +1,7 @@
 const jwt=require('jsonwebtoken');//jwt:header
 //  payload
 //  signature
-const secret='your-secret-key';
+const secret=process.env.JWT_SECRET;//jwt密钥，实际项目中应该使用更复杂的字符串，并且保存在安全的地方
 async function auth(req,res,next)
 {
     const header=req.headers.authorization;

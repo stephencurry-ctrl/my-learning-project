@@ -2,7 +2,7 @@ const { success, fail } = require('../05-respond');
 const {encryptPassword,comparePassword}=require('../utils/password');
 const {validateUserParams}=require('../middlewares/validateUser');
 const jwt=require('jsonwebtoken');
-const secret='your-secret-key';
+const secret=process.env.JWT_SECRET;
 const userService = require('../services/userService');
 
 /*async function getUsers(req, res, next) {

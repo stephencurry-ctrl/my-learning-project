@@ -17,5 +17,6 @@ const  validateUserParams=(req,res,next)=>{
         });
     }
     next();
+    
 };
 module.exports={validateUserParams};

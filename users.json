@@ -8,5 +8,10 @@
     "id": 2,
     "username": "xiaowang",
     "password": "$2b$10$jLY6pmRpXkFn4g41EXsDqeMl20E2A/Iiyf8RB7x.VnC9sc.AfPKjm"
+  },
+  {
+    "id": 3,
+    "username": "admin",
+    "password": "$2b$10$b9YqhUXq.HHJ9q2OX9SFpO04.IFGsSCpyXfHx7I0/B1Kw1JC9.1.6"
   }
 ]

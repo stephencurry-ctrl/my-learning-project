@@ -10,3 +10,4 @@ function comparePassword(PlainPassword,HashPassword)
     return bcryptjs.compareSync(PlainPassword,HashPassword);//比较明文密码和加密后的密码是否匹配，返回true或false
 }
 module.exports={encryptPassword,comparePassword};
+ 
