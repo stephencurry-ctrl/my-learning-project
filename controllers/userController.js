@@ -4,7 +4,10 @@ const {validateUserParams}=require('../middlewares/validateUser');
 const jwt=require('jsonwebtoken');
 const secret=process.env.JWT_SECRET;
 const userService = require('../services/userService');
+const multer=require('multer');
+const pool=require('../mysql/db');
 
+const upload=multer({dest:'test/'});//配置上传文件的存储路径，上传的文件会被保存在test文件夹下，文件名会被自动生成一个随机字符串，原始文件扩展名会被保留  
 /*async function getUsers(req, res, next) {
   try {
     const { username } = req.query;
@@ -18,7 +21,7 @@ async function getUsers(req,res,next)
 {
     try{
         const {username}=req.query;
-        const users=userService.listUsers({username});//如果没有username就返回所有用户，有就返回对应的用户数组
+        const users=await userService.listUsers({username});//如果没有username就返回所有用户，有就返回对应的用户数组
         return success(res,users,username?`查询${username}成功`:'查询所有用户成功');
     }catch(err)
     {
@@ -28,7 +31,7 @@ async function getUsers(req,res,next)
 async function getUser(req, res, next) {
   try {
     const id = Number(req.params.id);
-    const user = userService.getUserById(id);
+    const user =await userService.getUserById(id);
 
     if (!user) return fail(res, '查询失败，不存在该用户', 400);
     return success(res, user, '查询单个用户成功');
@@ -43,7 +46,7 @@ async function updateUser(req, res, next) {
     const { username, password } = req.body;
     if (!username && !password) return fail(res, '请传入需要修改的字段', 400);
     if (password && password.length < 6) return fail(res, '密码长度不能小于6', 400);
-    const user = userService.updateUserById(id, { username, password });//用service层的函数进行跟更新，返fai
+    const user =await userService.updateUserById(id, { username, password });//用service层的函数进行跟更新，返fai
     if (!user) return fail(res, '未找到该用户，修改失败', 404);
     return success(res, user, '修改成功');
   } catch (err) {
@@ -54,7 +57,7 @@ async function updateUser(req, res, next) {
 async function deleteUser(req, res, next) {
   try {
     const id = Number(req.params.id);
-    const user = userService.deleteUserById(id);
+    const user =await userService.deleteUserById(id);
     if (!user) return fail(res, '未找到该用户', 404)
         
     return success(res, user, '删除成功');
@@ -68,7 +71,7 @@ async function login(req, res, next) {
     const { username, password } = req.body;
     if (!username || !password) return fail(res, '用户名或者密码不能为空', 400);
     
-    const user = userService.login(username, password);
+    const user =await userService.login(username, password);
     if (!user) return fail(res, '用户名或密码错误', 401);
    //const token=jwt.sign({id:user.id,username:user.username},secret,{expiresIn:'1h'});
    const token=jwt.sign({id:user.id,username:user.username},secret,{expiresIn:'1h'});
@@ -96,7 +99,7 @@ async function profile(req,res,next)
 {
 try{
     const userId=req.user.id;
-    const user=userService.getUserById(userId);
+    const user=await userService.getUserById(userId);
     if(!user)return fail(res,'用户不存在',404);
     return success(res,user,'获取用户信息成功');
 }
@@ -112,12 +115,12 @@ async function register(req,res,next)
 
     if(!username||!password)return fail(res,'用户名或者密码不能为空',400);
     if(password.length<6)return fail(res,'密码长度不能小于6',400);
-    const existingUser=userService.getUserByUsername(username);
+    const existingUser=await userService.getUserByUsername(username);
     if(existingUser)return fail(res,'用户名已经存在',400); 
 
     const hashPassword= encryptPassword(password);
 
-    const newUser=userService.registerUser(username,hashPassword);
+    const newUser=await userService.registerUser(username,hashPassword);
     return success(res,{id:newUser.id,username:newUser.username},'注册成功');
   }
   catch(err){
@@ -132,5 +135,5 @@ module.exports = {
   deleteUser,
   login,
   profile,
-  register
+  register,
 };

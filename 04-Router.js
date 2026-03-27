@@ -15,7 +15,7 @@ const {
 const { validateUserParams } = require('./middlewares/validateUser');
 
 router.post('/user/login', validateUserParams, login);//登录接口加上参数校验中间件
-router.get('/user/profile',auth,profile);
+router.get('/user/profile',auth,profile);//获取用户信息接口加上auth中间件，验证token
 router.get('/user/admin',auth,roleAuth,getUsers);
 router.post('/user/register', validateUserParams, register);//注册接口加上参数校验中间件
 router.get('/user', getUsers);

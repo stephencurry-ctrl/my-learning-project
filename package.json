@@ -19,6 +19,19 @@
     "express-rate-limit": "^8.3.1",
     "jsonwebtoken": "^9.0.3",
     "morgan": "^1.10.1",
+    "multer": "^2.1.1",
+    "mysql2": "^3.20.0",
     "winston": "^3.19.0"
-  }
+  },
+  "directories": {
+    "test": "test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stephencurry-ctrl/my-learning-project.git"
+  },
+  "bugs": {
+    "url": "https://github.com/stephencurry-ctrl/my-learning-project/issues"
+  },
+  "homepage": "https://github.com/stephencurry-ctrl/my-learning-project#readme"
 }

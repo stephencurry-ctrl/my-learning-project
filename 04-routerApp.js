@@ -16,6 +16,7 @@ if(process.env.NODE_ENV==='development')
 }
 
 
+
 // 1. 手写日志中间件（优化时间格式）
 const loggermid = (req, res, next) => {
     // toLocaleString() 包含日期+时分秒，日志更精准
@@ -43,7 +44,7 @@ const loginLimiter=rateLimit({
 app.use(loggermid); // 日志中间件（最先执行，记录所有请求）
 app.use(cors()); // 跨域中间件
 app.use(express.json()); // 解析JSON请求体
-app.use(express.static('public')); // 静态资源托管 public文件夹下可以直接访问
+app.use(express.static('test')); // 静态资源托管 test文件夹下可以直接访问
 
 app.use('/api',apiLimiter);//速率限制中间件，所有/api接口都受限
 app.use('/api/user/login',loginLimiter);//登录接口单独限制
