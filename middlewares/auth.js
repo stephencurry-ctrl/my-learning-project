@@ -1,7 +1,11 @@
 const jwt=require('jsonwebtoken');//jwt:header
 //  payload
 //  signature
-const secret=process.env.JWT_SECRET;//jwt密钥，实际项目中应该使用更复杂的字符串，并且保存在安全的地方
+const redis=require('../redis/db.js');
+const {success,fail}=require('../05-respond.js');
+require('dotenv').config();
+
+const secret=process.env.JWT_SECRET || 'dev-secret';//jwt密钥
 async function auth(req,res,next)
 {
     const header=req.headers.authorization;
@@ -21,11 +25,18 @@ async function auth(req,res,next)
             message:'请提供正确的token',
         })
     }
-
     const token=header.split(' ')[1];
     try{
-        const payload=jwt.verify(token,secret);
-        req.user=payload;
+        const decoded=jwt.verify(token,secret);
+        const storeToken=await redis.get(`token:${decoded.id}`);
+        if(!storeToken||storeToken!==token){
+            return res.status(401).json({
+                code:401,
+                data:null,
+                message:'token无效或者已经过期',
+            });
+        }
+        req.user=decoded;
         next();
     }
     catch(err)

@@ -1,6 +1,9 @@
 const express=require('express');
+const cores=require('cors');
 const App=express();
-App.use(express.json());
+App.use(cors());
+
+App.use(express.json());//添加中间件
 // 自定义日志中间件：所有请求都会先经过这里
 App.use((req, res, next) => {
   // 打印请求时间、方法、URL（方便调试）

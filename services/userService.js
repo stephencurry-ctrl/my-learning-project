@@ -7,7 +7,7 @@ async function listUsers({ username } = {}) {
 /*  const users = readUsers();
   if (!username) return users;
   return users.filter(item => item.username === username);//如果传了username就过滤出对应的用户，否则返回所有用户*/
-  let sql='SELECT * FROM users';
+  let sql='SELECT * FROM users ';
   let params=[];
   if(username){
     sql+='where username=?';
@@ -82,23 +82,13 @@ return user;
 
 
 async function login(username, password) {
-  /*const users = readUsers();
-  const user=users.find(item=>item.username===username);
-  if(!user||!comparePassword(password,user.password))
-  {
+  const user = await getUserByUsername(username);
+  if (!user || !comparePassword(password, user.password)) {
     return null;
   }
-  else{
-    return user;
-  }*/
- const user=await getUserByUsername(username);
- if(!user||!comparePassword(password,user.password))
- {
-  return null;
- }
- return user;
+  return user;
 }
-async function registerUser(username,HashPassword)
+async function registerUser(username,password)
 {
   /*const users=readUsers();
   const id=users.length?users[users.length-1].id+1:1;
@@ -106,6 +96,11 @@ async function registerUser(username,HashPassword)
   users.push(newUser);
   writeUsers(users);
   return newUser;*/
+  const existingUser=await getUserByUsername(username);
+  if(existingUser)throw new Error('用户名已经存在');
+  if(password.length<6)throw new Error('密码长度不能小于6');
+  
+  const HashPassword=encryptPassword(password);
   const sql='INSERT INTO users (username,password) VALUES (?,?)';
   const [result]=await pool.query(sql,[username,HashPassword]);
   return {id:result.insertId,username};
